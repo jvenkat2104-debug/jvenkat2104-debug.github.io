@@ -35,13 +35,30 @@ python check_reporting_scenarios.py
 If you use the Windows Python launcher, run `py check_reporting_scenarios.py`. If the baseline fails, resolve that before asking for a test change.
 
 1. **Ask for a read-only explanation.** Find out what the existing checks cover and where they build their test data.
-2. **Agree on one edge case.** Choose an uncovered reporting behavior and write down its expected result. For example, consider whether an anomaly in one date’s fixture should leave an unaffected date’s result unchanged. Check whether the suite already covers your exact case before adding it.
+2. **Agree on one edge case.** Use the report-only date below or choose another uncovered behavior. Write down the expected result before asking for an edit.
 3. **Allow one focused edit.** Review the proposed change in `check_reporting_scenarios.py`. If the check fails because the behavior differs from your expectation, investigate before changing application or SQL files.
 4. **Verify and explain.** Rerun the check and review the diff. If you use Git, run `git status --short` and `git diff`. Explain which regression the new assertion would catch.
 
 Try this opening prompt:
 
 > Read check_reporting_scenarios.py and reporting-scenarios.sql. Explain the existing checks in plain language and propose one uncovered reporting edge case. Describe the fixture, expected result, and why it matters. Wait for my approval before editing any files.
+
+### A worked example — Catch a date that exists only in the report
+
+The existing suite deletes a date from the report and checks that the reconciliation query flags the missing row. Try the reverse case. Insert a synthetic daily report row for `2099-01-01` with one order, 100 paise ordered, zero settled and 100 outstanding. Leave the order facts alone. The reconciliation query should return exactly one row for that date, with a missing fact total and a report total of 100 paise.
+
+Once you understand the expected result, try this implementation prompt:
+
+> In check_reporting_scenarios.py, add one case for a date present only in daily_report. Use the existing temporary database and the per-date reconciliation query. Assert that the result is exactly [('2099-01-01', None, 100)] and roll back the fixture change afterward. Keep the edit in this test file. Run python check_reporting_scenarios.py and report the result.
+
+If the agent proposes changing the SQL, ask it to explain why the current query’s union of dates would miss the new row. First run the existing query against the proposed fixture and compare the actual result with the expected tuple.
+
+### Review the change before you keep it
+
+- **Scope.** Check that the diff touches the test file you approved. If you extracted the starter ZIP without Git, compare the changed file with a fresh copy from the ZIP.
+- **Assertion.** Confirm the test checks the date and both amounts. A test that only checks that the query returned something could pass for an unrelated mismatch.
+- **Isolation.** Confirm the fixture change uses the temporary database and is rolled back before the next case.
+- **Evidence.** Run the check yourself. If the test passes, temporarily change the expected report total to 101 in your practice copy and confirm the assertion fails. Restore 100 and rerun the suite.
 
 ### Try the same lab with Devin AI
 
@@ -52,5 +69,7 @@ Use a practice repo, keep real credentials and data out of agent prompts, and re
 ## What to save for your portfolio
 
 Save the task, a short explanation of the diff, the command you ran, and the result you observed. Write down one suggestion you changed or rejected and why. If you compare several tools later, give them the same task and starting files. Record how easy it was to review the change, whether the check passed, and how much correction you needed.
+
+A portfolio entry for the worked example could read: “I added a regression test for report dates with no underlying orders. I checked the expected row against the original SQL, reviewed the one-file diff, and ran the reporting suite. I also changed the expected total temporarily to confirm the new assertion could fail.”
 
 [Back to AI, Data and Career Pathways](index.md)

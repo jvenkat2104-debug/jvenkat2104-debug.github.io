@@ -8,6 +8,12 @@ Status: Draft | Tool workflows have yet to be compared hands-on
 
 An AI coding agent can read project files, propose or make edits, and run commands or tests when its environment and permissions allow it. Start with a task small enough that you can explain the expected behavior and recognize a wrong answer. A single test case is a good first task because you can inspect the entire change and verify the result yourself.
 
+[Choose a tool](#choose-a-tool-for-your-first-exercise) · [Start the lab](#first-lab-add-one-reporting-check) · [Get unstuck](#get-unstuck) · [Save your work](#what-to-save-for-your-portfolio)
+
+**Your first goal:** explain one existing test, add one new check, and show that it catches the intended problem. You can follow the lab with one tool and an extracted ZIP. A GitHub account or a pull request is optional for the local exercise, though your chosen coding tool may still require sign-in.
+
+A **repository** is the project folder and its Git history. A **diff** shows the lines that changed. A **fixture** is the controlled data a test uses to check a specific result. In this exercise, the fixture is a synthetic report row.
+
 ## Choose a tool for your first exercise
 
 Start with a tool you can already access. Pick the workflow you want to practice, whether that means staying in your editor, working in a terminal, or handing off a well-defined issue. The rows describe ways to get started. Product surfaces and access can overlap and change.
@@ -26,13 +32,13 @@ If you already use an editor with Copilot, try that first. Cursor is an option i
 
 ## First lab — Add one reporting check
 
-Use a practice copy of the [Canteen starter ZIP](../../../downloads/canteen-starter.zip) or work on a new branch in a repository checkout. The starter uses synthetic data. Open the `canteen-starter` folder in your tool and run the existing check before making changes.
+Extract the [Canteen starter ZIP](../../../downloads/canteen-starter.zip) to a practice folder, or work on a new branch if you already have the repository. Open the folder that contains `check_reporting_scenarios.py` in your tool and terminal. The starter uses synthetic data and requires Python 3.9 or later. Run the existing check before making changes.
 
 ```powershell
 python check_reporting_scenarios.py
 ```
 
-If you use the Windows Python launcher, run `py check_reporting_scenarios.py`. If the baseline fails, resolve that before asking for a test change.
+If you use the Windows Python launcher, run `py check_reporting_scenarios.py`. A healthy baseline starts its final line with `PASS: reference totals`. If you see an error, use the troubleshooting table below before asking the agent to edit files.
 
 1. **Ask for a read-only explanation.** Find out what the existing checks cover and where they build their test data.
 2. **Agree on one edge case.** Use the report-only date below or choose another uncovered behavior. Write down the expected result before asking for an edit.
@@ -65,6 +71,17 @@ If the agent proposes changing the SQL, ask it to explain why the current query�
 Give Devin a small issue with a clear deliverable. Ask it to propose one uncovered reporting case, wait for your approval, then add the approved check in `check_reporting_scenarios.py`. Ask it to report the command it ran and the result. Review the proposed diff and rerun the check yourself before merging. [Devin’s guidance on writing instructions](https://docs.devin.ai/essential-guidelines/instructing-devin-effectively)
 
 Use a practice repo, keep real credentials and data out of agent prompts, and review commands before approving them. The [reporting scenarios lesson](../data-engineering/reporting-worked-scenarios.md) explains the underlying checks.
+
+## Get unstuck
+
+| What you see | What to try |
+| --- | --- |
+| Python cannot find `check_reporting_scenarios.py` | Run `Get-ChildItem` in PowerShell and open the extracted folder that actually contains the file. |
+| PowerShell cannot find `python` | Try `py --version`. Use `py check_reporting_scenarios.py` if the launcher is available. |
+| The agent cannot edit files or run commands | Ask it to show the proposed diff and test command. Apply the change in your practice copy and run the command yourself. |
+| The agent changed more files than you approved | Pause. Compare the diff with the original and ask for a new proposal limited to the test file. Preserve any unrelated work already in your folder. |
+| The agent says the test passed, but shows no output | Ask for the exact command it ran and rerun it yourself. Save the result you observe. |
+| Your free quota runs out halfway through | Save your current diff and the last test result. You can finish the review and run the Python check yourself. |
 
 ## What to save for your portfolio
 

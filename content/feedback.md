@@ -1,12 +1,16 @@
 # Feedback and Page Reviews
 
-Help us improve one page at a time. All current sections remain independent-review pending unless a page explicitly records a completed review.
+Found a mistake, a broken link, or a step you couldn’t follow? Start here. All current sections remain independent-review pending unless a page explicitly records a completed review.
 
 ## Report an error or confusing explanation
 
-Use a [GitHub issue](https://github.com/jvenkat2104-debug/jvenkat2104-debug.github.io/issues/new?template=correction.md) with the page URL, the problem, suggested correction and source where relevant. No coding is needed, but GitHub requires an account to submit it.
+Open a [feedback issue on GitHub](https://github.com/jvenkat2104-debug/jvenkat2104-debug.github.io/issues/new?template=correction.md). You’ll need a GitHub account. Include:
 
-If you do not use GitHub, ask a teacher, mentor or friend with an account to submit your feedback on your behalf, with your permission and without private details. A separate no-account form is not configured yet. We do not collect student documents, resumes or personal contact details through this website.
+- The page URL and the heading or passage that needs attention.
+- What you expected and what you found. For a lab, include the step or command that failed.
+- A suggested correction or source, if you have one.
+
+If you don’t use GitHub, you can ask a teacher, mentor, or friend to submit the same details on your behalf with your permission. Keep personal details and student documents out of the report.
 
 ## Offer a bounded review
 

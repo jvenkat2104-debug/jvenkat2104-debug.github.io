@@ -75,7 +75,8 @@ nav = [
 { "A practical development workflow" = "engineering-roadmap/03-the-ai-impact/modern-developer-workflow.md" },
 { "LiteLLM" = "engineering-roadmap/03-the-ai-impact/litellm-local-gateway.md" },
 { "AI Coding Agents" = "engineering-roadmap/03-the-ai-impact/ai-coding-agents.md" },
-{ "Agentic AI in Practice" = "engineering-roadmap/03-the-ai-impact/agentic-ai-in-practice.md" }
+{ "Agentic AI in Practice" = "engineering-roadmap/03-the-ai-impact/agentic-ai-in-practice.md" },
+{ "Quantum computing" = "engineering-roadmap/03-the-ai-impact/quantum-computing.md" }
 ] },
 { "Technical deep dives" = [
 { "Start here" = [

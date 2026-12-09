@@ -2,24 +2,13 @@
 
 **Level: Intermediate** · Start with the Year 1 roadmap if these ideas are unfamiliar.
 
-**Last checked: 12 November 2026** · Next review target: 19 November 2026
+**Last link recheck: 9 December 2026**
 
-A small, manually checked list for students and fresh graduates. **Accepting applications when checked** means the official role page and application entry were available on the date above. It is not a guarantee the employer is still accepting applicants now, that you meet every condition, or that selection is likely.
+No active listings are verified in this edition. The entries below are historical examples. The original official links returned an error or redirected away from the specific role, so the application links have been removed.
 
-After **19 November 2026**, treat these listings as **needs recheck** until their verification dates are refreshed. Check the linked employer page before preparing an application. We do not collect resumes or applications, charge placement fees or act as a recruitment agency.
+[Suggest an opportunity](https://github.com/jvenkat2104-debug/jvenkat2104-debug.github.io/issues/new?template=opportunity.md) with a direct official posting that identifies the India location and eligibility. Apply directly through the employer.
 
-## At a glance
-
-| Opportunity | Category | Location / mode | Checked status |
-| --- | --- | --- | --- |
-| [Amazon: Data Engineer Intern – 2027](#amazon-data-engineer-intern-2027) | Student internship | Multiple India cities; full-time commitment | Accepting applications when checked, 12 Nov |
-| [Amazon: Programmer Analyst Intern – 2027](#amazon-programmer-analyst-intern-2027) | Student internship | India, including Hyderabad; full-time commitment | Accepting applications when checked, 12 Nov |
-| [HackerRank: Software Development Engineer Intern](#hackerrank-software-development-engineer-intern) | Paid internship | Bengaluru, on-site | Accepting applications when checked, 12 Nov |
-| [HackerRank: Customer Experience Engineer, L1](#hackerrank-customer-experience-engineer-l1) | Fresher-eligible / early career | Bengaluru, hybrid with shifts | Accepting applications when checked, 12 Nov |
-
-This first list covers software, data and technical customer engineering from **two employers**. It is not a complete jobs portal or a balanced sample across branches. No beginner MLOps or core-branch vacancy is claimed verified in this edition. [Suggest an opportunity](https://github.com/jvenkat2104-debug/jvenkat2104-debug.github.io/issues/new?template=opportunity.md) with a direct official source.
-
-## Student internships
+## Archived student internships
 
 ### Amazon: Data Engineer Intern – 2027
 
@@ -30,7 +19,6 @@ This first list covers software, data and technical customer engineering from **
 - **Stipend:** not disclosed on the reviewed page. **Duration:** not established. **Application deadline:** not stated.
 - **Last checked:** 12 November 2026; role description and Apply entry present. Application was not submitted or tested beyond its entry point.
 
-[Read eligibility and apply on Amazon Jobs](https://www.amazon.jobs/en/jobs/10496769/data-engineer-intern-2027)
 
 ### Amazon: Programmer Analyst Intern – 2027
 
@@ -41,7 +29,6 @@ This first list covers software, data and technical customer engineering from **
 - **Stipend:** not disclosed. **Duration:** not established. **Application deadline:** not stated.
 - **Last checked:** 12 November 2026; official role description and Apply entry present.
 
-[Read eligibility and apply on Amazon Jobs](https://www.amazon.jobs/en/jobs/10506542/programmer-analyst-intern-2027)
 
 ### HackerRank: Software Development Engineer Intern
 
@@ -52,20 +39,12 @@ This first list covers software, data and technical customer engineering from **
 - **Stipend:** the employer describes the internship as paid; amount not disclosed. **Application deadline:** not stated; the start date is not an application deadline.
 - **Last checked:** 12 November 2026; employer board, detailed job feed and application form present. Ask the employer about any eligibility not published before relying on this opportunity.
 
-[Read and apply on HackerRank’s official hiring board](https://job-boards.greenhouse.io/hackerrank/jobs/8229735)
 
-## Fresher-eligible jobs
+## Archived fresher-eligible jobs
 
 ### HackerRank: Customer Experience Engineer, L1
 
-- **Requisition:** 8127535.
-- **Eligibility:** the employer explicitly welcomes strong freshers and recent graduates; the role also accepts early-career engineers with up to three relevant years. No specific degree, branch, graduation batch or marks cutoff was established.
-- **Work:** investigate APIs, integrations, SQL/data issues and software behaviour, and communicate with customers. This is technical customer engineering, not an ML research role.
-- **Location / mode:** Bengaluru, hybrid; application asks about at least three office days weekly and rotating coverage across a 24×7 support window, including weekends. Confirm the schedule and employment terms.
-- **Salary:** not disclosed. **Application deadline:** not stated. **Start date:** not stated.
-- **Last checked:** 12 November 2026; employer description explicitly confirms fresher eligibility and the application form is available.
-
-[Read and apply on HackerRank’s official hiring board](https://job-boards.greenhouse.io/hackerrank/jobs/8127535)
+Removed from the active list on 23 November 2026. The employer’s role URL for requisition 8127535 now redirects to its general hiring board. Browse [current HackerRank openings](https://www.hackerrank.com/careers/home) for other roles.
 
 ## Before you apply
 
@@ -88,11 +67,9 @@ Use the [internship evaluation checklist](../careers/finding-internships.md), [r
 
 ## Sources and verification limits
 
-Amazon descriptions were checked directly on the linked role pages. HackerRank board and application pages were checked alongside its public job feed because the rendered application pages omitted the detailed descriptions:
+The archived descriptions were reviewed against employer sources when originally listed. Use the current employer board to find other postings:
 
 - [HackerRank careers](https://www.hackerrank.com/careers/home) and [current official board](https://job-boards.greenhouse.io/hackerrank).
-- [Public employer description for SDE internship](https://boards-api.greenhouse.io/v1/boards/hackerrank/jobs/8229735).
-- [Public employer description for CX Engineer L1](https://boards-api.greenhouse.io/v1/boards/hackerrank/jobs/8127535).
 
 This is a source check, not a completed application or an employer verification interview. Some researched search results led to removed roles or general careers pages and were excluded.
 

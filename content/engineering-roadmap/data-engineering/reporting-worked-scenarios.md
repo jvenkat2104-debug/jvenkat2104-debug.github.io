@@ -91,6 +91,12 @@ A passing technical test is evidence with a scope, not a guarantee of business t
 
 **Answer:** uncommitted history, quarantine, report changes and checkpoint all roll back together. Previously committed batches stay intact. Fix the cause and retry from the saved checkpoint. A crash after commit but before a completion log requires checking database state; the log alone is not definitive evidence of rollback.
 
+## Exercise — Reproduce a report after a rule change
+
+Use a synthetic extract with three rows: order A1 for 100 paise, a replay of A1 with the same values, and order A2 for 200 paise on unpaid credit. Count the replay once. Under rule v1 both orders count toward reportable sales. Under rule v2 unpaid credit is excluded from this metric until paid. Assume no payment arrived.
+
+Record the duplicate you removed and reproduce the same shift under both rules. Expect 300 paise under v1 and 100 paise under v2. Save the input snapshot identifier and rule version alongside each number. If two rows have the same order ID and different values, review the discrepancy rather than silently picking one.
+
 ## Run the worked SQL checks
 
 Use a refreshed [starter ZIP](../../../downloads/canteen-starter.zip). It includes `reporting-scenarios.sql` with five queries: totals, overpayments, duplicate fact keys, per-date fact/report mismatches and missing product references.

@@ -42,6 +42,18 @@ LangChain and LangGraph can be used together. The first introduces model-driven 
 | Operator rejects the draft | Block publication for that draft. |
 | An approved draft is submitted twice | Publish it once. A deployed service needs durable state to preserve this behavior across restarts. |
 
+## Retrieval exercise — Find the right runbook
+
+Use three synthetic runbooks. Search the instruction column first, then repeat with the title and heading included. Keep the same questions and search method so you can see what changes when each passage carries its context.
+
+| Runbook | Section | Instruction |
+| --- | --- | --- |
+| Scheduled file missing | First checks | Check the sender’s delivery window and the landing folder. |
+| Checkout errors | First checks | Check the gateway health and recent error rate. |
+| Delayed dashboard | First checks | Check the latest successful warehouse load. |
+
+Ask “What should I check when a scheduled file is missing?”, “What should I check when checkout errors rise?”, and “Who should I page after hours?” Record which passage was retrieved and whether the answer is supported. The first two should cite the scheduled-file and checkout runbooks respectively. The last should say the supplied runbooks do not specify an on-call contact. Try it on paper or with simple keyword matching in Python before adding a model.
+
 ## Production exercise — Use the metric rule in force at the time
 
 An agent can retrieve the right records and still give the wrong business answer if it applies today’s definition to an older report. A fuel-station shift makes the difference concrete. This exercise draws on the distinction described in [Vamsee Krishna Srirama’s LinkedIn post](https://www.linkedin.com/posts/jvamsee_aigovernance-knowledgegraph-datastrategy-share-7534941653216776192-6GiR/).
@@ -62,6 +74,12 @@ For this exercise, use two fictional rules. The finance reporting owner approves
 Give the agent a 30 September shift with ₹900 actually collected, ₹1,000 in expected cash and UPI collections, and ₹200 in unpaid credit sales. There are no refunds in this example. Ask it to calculate the variance and name the rule it used. The expected answer is **−₹300 using `shift-variance-v1`**. Repeat with the same sample amounts dated 1 October. The expected answer is **−₹100 using `shift-variance-v2`**.
 
 Check that the agent selects the rule by shift date, shows its calculation, and names the version. If the shift date is missing, it should ask for it. To reproduce an earlier report, retain the source records or their snapshot ID alongside the rule version, effective date, and approval record.
+
+## Product exercise — Choose what to fund first
+
+An operations team can fund one pilot this term. Its options are a runbook assistant with approved documents, a reconciliation assistant whose metric definitions still need finance approval, and an automated incident broadcaster whose operator approval process is still being designed.
+
+Write a one-page **First / Next / Later** brief. For the first pilot, name the business outcome, the owner, the data and people required, and one measure of success. Explain what would move each deferred project up the list. For example, a runbook pilot could measure the share of set questions answered with the correct source and track time to find the right instruction.
 
 ## What has been verified
 

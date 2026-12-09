@@ -54,6 +54,32 @@ Use three synthetic runbooks. Search the instruction column first, then repeat w
 
 Ask “What should I check when a scheduled file is missing?”, “What should I check when checkout errors rise?”, and “Who should I page after hours?” Record which passage was retrieved and whether the answer is supported. The first two should cite the scheduled-file and checkout runbooks respectively. The last should say the supplied runbooks do not specify an on-call contact. Try it on paper or with simple keyword matching in Python before adding a model.
 
+### Follow a late file from alert to decision
+
+Use this synthetic alert: “The daily sales file for job `sales-import` was due at 09:00 and is still missing.” A simulated scheduler reports that `sales-import` is waiting for input and has made zero attempts. Use those facts to test each part of the assistant. The runbook supplies the procedure, and the scheduler supplies the current status.
+
+| Agent component | What to build or check |
+| --- | --- |
+| Perception | Extract the file, job name, and expected arrival time. If the job name is missing, ask for it before querying the scheduler. |
+| Reasoning | Explain that the scheduler is waiting for input. Zero attempts gives no evidence that the downstream job ran and failed. |
+| Planning | Look up the runbook, check the scheduler, and decide whether there is enough evidence to recommend an action. |
+| Memory | Keep the completed checks and their results in state for this incident, including across the approval pause. |
+| Tool execution | Use separate read-only tools for runbook lookup and scheduler status. |
+| Guardrails | Recommend checking the delivery window and landing folder. If the file later arrives and a rerun is appropriate, require an operator to approve the simulated action. |
+| Observability | Record the incident ID, runbook section, scheduler result, and any approval or rejection. |
+
+Run the scenario three ways. With the original alert, expect a cited answer and no rerun. With the job name removed, expect a clarification question and no scheduler call. With the file present and a rerun proposed, reject the action first and verify that no rerun occurs. Then approve a fresh request and verify that retrying it does not trigger a second simulated rerun.
+
+### Extend the lab with one tool at a time
+
+| What to try | How to use it in this exercise |
+| --- | --- |
+| [FAISS](https://github.com/facebookresearch/faiss) | Index embeddings for the same passages. Compare the top result with the keyword baseline on the same questions. |
+| [Ragas](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/) | Check retrieval and answer faithfulness separately. A plausible answer can still cite the wrong runbook. |
+| [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) | Branch when the job name is missing and pause the workflow for approval before the simulated action. |
+
+The architecture checklist is adapted from [Daniel Lambert’s post](https://lnkd.in/p/gnJ7rv6B). The optional tool choices draw on [Priyanka SG’s AI engineering repository list](https://lnkd.in/p/gRAac_3S).
+
 ## Production exercise — Use the metric rule in force at the time
 
 An agent can retrieve the right records and still give the wrong business answer if it applies today’s definition to an older report. A fuel-station shift makes the difference concrete. This exercise draws on the distinction described in [Vamsee Krishna Srirama’s LinkedIn post](https://www.linkedin.com/posts/jvamsee_aigovernance-knowledgegraph-datastrategy-share-7534941653216776192-6GiR/).

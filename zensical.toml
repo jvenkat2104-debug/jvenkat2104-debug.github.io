@@ -12,6 +12,7 @@ extra_css = ["assets/guide-v2.css"]
 extra_javascript = ["assets/ask-guide.js"]
 nav = [
 { "Home" = "index.md" },
+{ "Internships & Fresher Opportunities" = "engineering-roadmap/03-the-ai-impact/job-market-snapshot.md" },
 { "Choose Engineering" = [
 { "Overview" = "choose-your-branch/index.md" },
 { "Admissions and counselling" = "choose-your-branch/admissions-and-counselling.md" },
@@ -68,7 +69,6 @@ nav = [
 { "MLOps: operating a model beyond the notebook" = "engineering-roadmap/03-the-ai-impact/mlops-and-operating-ai.md" },
 { "How AI can assist Data Engineering and integration" = "engineering-roadmap/03-the-ai-impact/ai-impact-on-data-work.md" },
 { "Roles and realistic entry routes" = "engineering-roadmap/03-the-ai-impact/roles-and-entry-routes.md" },
-{ "Internships & fresher opportunities" = "engineering-roadmap/03-the-ai-impact/job-market-snapshot.md" },
 { "Job-market evidence (reference)" = "engineering-roadmap/03-the-ai-impact/job-market-evidence.md" },
 { "Student learning paths for AI and data" = "engineering-roadmap/03-the-ai-impact/student-learning-paths.md" },
 { "Canteen project: from records to reliable predictions" = "engineering-roadmap/03-the-ai-impact/canteen-data-to-ai-project.md" },
@@ -126,8 +126,7 @@ nav = [
 { "Make your project reproducible" = "shared/project-environments.md" },
 { "Learning resources" = "shared/resources.md" },
 { "Find and track scholarships" = "shared/scholarships.md" },
-{ "Practise with virtual labs" = "shared/virtual-labs.md" },
-{ "Internships and fresher opportunities" = "engineering-roadmap/03-the-ai-impact/job-market-snapshot.md" }
+{ "Practise with virtual labs" = "shared/virtual-labs.md" }
 ] },
 { "Downloads" = "downloads/index.md" }
 ]

@@ -4,9 +4,10 @@ import argparse
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import json
+import os
 import re
 from urllib.error import HTTPError, URLError
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, quote, urlsplit
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,6 +19,14 @@ BOARDS = {
     "Stripe": "stripe",
     "Cloudflare": "cloudflare",
 }
+JOOBLE_QUERIES = (
+    "software engineer intern",
+    "data analyst intern",
+    "new graduate software engineer",
+    "graduate engineer trainee",
+    "mechanical engineering internship",
+    "electrical engineering internship",
+)
 ROLE = re.compile(r"\b(?:intern(?:s|ship|ships)?|freshers?|new grad(?:uate)?s?|graduate trainee|early careers?|apprentice(?:ship)?)\b", re.I)
 INDIA = re.compile(r"\b(?:India|Bengaluru|Bangalore|Hyderabad|Chennai|Mumbai|Pune|Delhi|Gurugram|Gurgaon|Noida|Kolkata|Ahmedabad)\b", re.I)
 JOB_LINK = re.compile(
@@ -78,10 +87,54 @@ def check_posting(url):
 
 
 def cell(value):
-    return " ".join(str(value or "Unreported").split()).replace("|", r"\|").replace("<", "&lt;").replace(">", "&gt;")
+    plain = " ".join(str(value or "Unreported").split()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    return re.sub(r"([\\|`*_[\]()])", r"\\\1", plain)
 
 
-def build_report(now, snapshot):
+def search_jooble(api_key):
+    endpoint = "https://in.jooble.org/api/" + quote(api_key, safe="")
+    leads = {}
+    failures = []
+    for query in JOOBLE_QUERIES:
+        payload = {"keywords": query, "location": "India", "page": "1", "ResultOnPage": 15}
+        request = Request(endpoint, data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"})
+        try:
+            with urlopen(request, timeout=15) as response:
+                for job in json.load(response)["jobs"]:
+                    title = job.get("title", "").strip()
+                    if not ROLE.search(title):
+                        continue
+                    employer = job.get("company") or "Unreported"
+                    location = job.get("location") or "Unreported"
+                    identity = (employer.casefold(), title.casefold(), location.casefold())
+                    leads[identity] = (employer, title, location)
+        except HTTPError as error:
+            failures.append((query, f"HTTP {error.code}"))
+            if error.code in (401, 403, 429):
+                break
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+            failures.append((query, type(error).__name__))
+    return sorted(leads.values(), key=lambda lead: tuple(part.casefold() for part in lead)), failures
+
+
+def append_cross_employer_leads(lines, api_key):
+    lines.extend(["", "## Cross-employer leads from Jooble India", ""])
+    if not api_key:
+        lines.append("Skipped. The JOOBLE_INDIA_API_KEY secret is not configured.")
+        return
+    leads, failures = search_jooble(api_key)
+    lines.append("Search leads only. Find the original employer posting and verify the India location, eligibility and application status before publishing.")
+    for query, reason in failures:
+        lines.append(f"- Search for {cell(query)} could not complete ({cell(reason)}).")
+    if not leads:
+        lines.append("No matching titles from successful searches.")
+        return
+    lines.extend(["", "| Employer | Role | Reported location |", "| --- | --- | --- |"])
+    for employer, title, location in leads:
+        lines.append(f"| {cell(employer)} | {cell(title)} | {cell(location)} |")
+
+
+def build_report(now, snapshot, jooble_key=""):
     cutoff = now.date() - timedelta(days=6)
     lines = [
         "# Weekly India opportunity review",
@@ -132,6 +185,7 @@ def build_report(now, snapshot):
         ok, status = check_posting(url)
         target = url if ok else f"`{url}`"
         lines.append(f"- {status} — {target}")
+    append_cross_employer_leads(lines, jooble_key)
     return "\n".join(lines) + "\n"
 
 
@@ -140,7 +194,7 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "output/weekly-opportunities.md")
     args = parser.parse_args()
     now = datetime.now(INDIA_TIME)
-    report = build_report(now, SNAPSHOT.read_text(encoding="utf-8"))
+    report = build_report(now, SNAPSHOT.read_text(encoding="utf-8"), os.environ.get("JOOBLE_INDIA_API_KEY", "").strip())
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(report, encoding="utf-8")
     print(f"Wrote {args.output}")

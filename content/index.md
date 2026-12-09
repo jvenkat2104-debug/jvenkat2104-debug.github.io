@@ -34,11 +34,36 @@ A free, open guide for Indian students and families—from choosing an engineeri
       <button type="button" data-prompt>Which AI coding tools can I try for free?</button>
       <button type="button" data-prompt>Give me a beginner Python lab</button>
       <button type="button" data-prompt>Do I need physics to start quantum computing?</button>
+      <button type="button" data-prompt>Can I try an AI agent lab without an API key?</button>
     </div>
   </form>
   <div class="guide-ask-result" aria-live="polite" aria-atomic="true"></div>
   <noscript>Use the site search or browse the starting points below.</noscript>
 </section>
+
+## Try a hands-on lab
+
+<div class="grid cards" markdown="1">
+
+-   **Triage a late file**
+
+    Find the right runbook, check a simulated scheduler, and decide whether to approve a rerun.
+
+    [Start the incident triage exercise](engineering-roadmap/03-the-ai-impact/agentic-ai-in-practice.md#follow-a-late-file-from-alert-to-decision)
+
+-   **Try an AI coding agent**
+
+    Add one reporting test to the Canteen starter and verify the change yourself.
+
+    [Start the coding agent lab](engineering-roadmap/03-the-ai-impact/ai-coding-agents.md#first-lab-add-one-reporting-check)
+
+-   **Simulate your first qubit**
+
+    Run a short Python experiment with no extra packages.
+
+    [Start the one-qubit lab](engineering-roadmap/03-the-ai-impact/quantum-computing.md#first-lab-apply-the-same-gate-twice)
+
+</div>
 
 ## Not sure where to start?
 

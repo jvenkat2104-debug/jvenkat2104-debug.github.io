@@ -9,6 +9,11 @@
   const roadmap = "engineering-roadmap/03-the-ai-impact/";
   const answers = [
     {
+      matches: (q) => /\b(ai agents?|agentic ai|runbooks?|incident triage)\b/.test(q) && /\b(api[ -]?keys?|offline|labs?|exercises?)\b/.test(q),
+      text: "Yes. The offline incident triage lab uses synthetic alerts and simulated tools. You can draft an update, approve or reject it, and test what happens if you submit it twice.",
+      link: ["Start the offline agent lab", roadmap + "agentic-ai-in-practice/#start-with-the-offline-lab"],
+    },
+    {
       matches: (q) => /\b(cse|computer science|computing)\b/.test(q) && /\b(electronics|electrical|ece|eee)\b/.test(q),
       text: "Compare the subjects and projects you would actually do. Start with the first two years of each programme, then look at electives, labs, and what students have built.",
       link: ["Compare actual degrees", "choose-your-branch/compare-degrees/"],

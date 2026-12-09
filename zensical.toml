@@ -12,7 +12,6 @@ extra_css = ["assets/guide-v2.css"]
 extra_javascript = ["assets/ask-guide.js"]
 nav = [
 { "Home" = "index.md" },
-{ "Internships & Fresher Opportunities" = "engineering-roadmap/03-the-ai-impact/job-market-snapshot.md" },
 { "Choose Engineering" = [
 { "Overview" = "choose-your-branch/index.md" },
 { "Admissions and counselling" = "choose-your-branch/admissions-and-counselling.md" },
@@ -128,6 +127,7 @@ nav = [
 { "Find and track scholarships" = "shared/scholarships.md" },
 { "Practise with virtual labs" = "shared/virtual-labs.md" }
 ] },
+{ "Internships & Fresher Opportunities" = "engineering-roadmap/03-the-ai-impact/job-market-snapshot.md" },
 { "Downloads" = "downloads/index.md" }
 ]
 

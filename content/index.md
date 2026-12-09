@@ -16,6 +16,7 @@ A free, open guide for Indian students and families—from choosing an engineeri
 
 [Explore engineering branches](choose-your-branch/index.md){ .md-button .md-button--primary }
 [Start your college roadmap](engineering-roadmap/index.md){ .md-button }
+[Internships & Fresher Opportunities](engineering-roadmap/03-the-ai-impact/job-market-snapshot.md){ .md-button }
 
 </div>
 

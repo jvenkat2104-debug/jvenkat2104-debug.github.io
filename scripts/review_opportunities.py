@@ -27,6 +27,8 @@ JOOBLE_QUERIES = (
     "graduate engineer trainee",
     "mechanical engineering internship",
     "electrical engineering internship",
+    "AI developer internship",
+    "embedded software intern",
 )
 ROLE = re.compile(r"\b(?:intern(?:s|ship|ships)?|freshers?|new grad(?:uate)?s?|graduate trainee|early careers?|apprentice(?:ship)?)\b", re.I)
 INDIA = re.compile(r"\b(?:India|Bengaluru|Bangalore|Hyderabad|Chennai|Mumbai|Pune|Delhi|Gurugram|Gurgaon|Noida|Kolkata|Ahmedabad)\b", re.I)
@@ -92,9 +94,10 @@ def cell(value):
     return re.sub(r"([\\|`*_[\]()])", r"\\\1", plain)
 
 
-def search_jooble(api_key):
+def search_jooble(api_key, week_start, today):
     endpoint = "https://in.jooble.org/api/" + quote(api_key, safe="")
     leads = {}
+    undated = set()
     failures = []
     for query in JOOBLE_QUERIES:
         payload = {"keywords": query, "location": "India", "page": "1", "ResultOnPage": 15}
@@ -108,31 +111,45 @@ def search_jooble(api_key):
                     employer = job.get("company") or "Unreported"
                     location = job.get("location") or "Unreported"
                     identity = (employer.casefold(), title.casefold(), location.casefold())
-                    leads[identity] = (employer, title, location)
+                    try:
+                        updated = datetime.fromisoformat(job.get("updated") or "")
+                        if updated.tzinfo is not None:
+                            updated = updated.astimezone(INDIA_TIME)
+                        updated_date = updated.date()
+                    except (ValueError, TypeError):
+                        undated.add(identity)
+                        continue
+                    if week_start <= updated_date <= today:
+                        lead = (employer, title, location, updated_date.isoformat())
+                        if identity not in leads or leads[identity][-1] < lead[-1]:
+                            leads[identity] = lead
         except HTTPError as error:
             failures.append((query, f"HTTP {error.code}"))
             if error.code in (401, 403, 429):
                 break
         except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
             failures.append((query, type(error).__name__))
-    return sorted(leads.values(), key=lambda lead: tuple(part.casefold() for part in lead)), failures
+    return sorted(leads.values(), key=lambda lead: tuple(part.casefold() for part in lead)), failures, len(undated - leads.keys())
 
 
-def append_cross_employer_leads(lines, api_key):
+def append_cross_employer_leads(lines, api_key, week_start, today):
     lines.extend(["", "## Cross-employer leads from Jooble India", ""])
     if not api_key:
         lines.append("Skipped. The JOOBLE_INDIA_API_KEY secret is not configured.")
         return
-    leads, failures = search_jooble(api_key)
+    leads, failures, undated_count = search_jooble(api_key, week_start, today)
+    lines.append(f"Jooble updates from {week_start} to {today} (India time). This is the feed update date, which can differ from the original posting date.")
     lines.append("Search leads only. Find the original employer posting and verify the India location, eligibility and application status before publishing.")
+    if undated_count:
+        lines.append(f"Excluded {undated_count} distinct leads with missing or unreadable update timestamps.")
     for query, reason in failures:
         lines.append(f"- Search for {cell(query)} could not complete ({cell(reason)}).")
     if not leads:
-        lines.append("No matching titles from successful searches.")
+        lines.append("No matching titles with an update date in this window from successful searches.")
         return
-    lines.extend(["", "| Employer | Role | Reported location |", "| --- | --- | --- |"])
-    for employer, title, location in leads:
-        lines.append(f"| {cell(employer)} | {cell(title)} | {cell(location)} |")
+    lines.extend(["", "| Employer | Role | Reported location | Feed updated |", "| --- | --- | --- | --- |"])
+    for employer, title, location, updated in leads:
+        lines.append(f"| {cell(employer)} | {cell(title)} | {cell(location)} | {cell(updated)} |")
 
 
 def build_report(now, snapshot, jooble_key=""):
@@ -186,7 +203,7 @@ def build_report(now, snapshot, jooble_key=""):
         ok, status = check_posting(url)
         target = url if ok else f"`{url}`"
         lines.append(f"- {status} — {target}")
-    append_cross_employer_leads(lines, jooble_key)
+    append_cross_employer_leads(lines, jooble_key, cutoff, now.date())
     return "\n".join(lines) + "\n"
 
 

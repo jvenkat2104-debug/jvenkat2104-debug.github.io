@@ -12,6 +12,42 @@ The entries under the archive headings are historical examples. Their original l
 
 <!-- verified-opportunities -->
 
+## Recent employer notices
+
+Checked on **9 December 2026**. These opportunities were reviewed separately from the automated feed. Check the employer's page before applying, especially if no deadline was shown.
+
+| Employer and opportunity | Location and eligibility | Application status at review |
+| --- | --- | --- |
+| Cognizant (CTS) — GenC Service Desk hiring | India off-campus drive. The notice welcomes 2024, 2025, and 2026 graduates with a three-year full-time undergraduate degree. | The employer advertises a **31 December** deadline and links to Superset. Confirm drive details there. [Cognizant GenC notice](https://careers.cognizant.com/india-en/pathways-to-cognizant/genc-program) |
+| Accenture — Procure to Pay Operations New Associate | Bengaluru. Finance operations. The detailed description lists B.Com or MBA and 0–1 year of experience. | The posting showed an application link. [Accenture requisition AIOC-S01677155](https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01677155_en) |
+| Deloitte India — Talent Acquisition Intern | Delhi. HR internship. The posting provides limited eligibility details. | The posting showed an application link. Confirm eligibility and the deadline in the application flow. [Deloitte requisition 62128444](https://southasiacareers.deloitte.com/job/Delhi-Intern-Talent-Acquisition-Delhi-Talent/62128444/) |
+
+## LinkedIn leads to verify
+
+Found in a seven-day LinkedIn search on **9 December 2026**. These links are for discovery. A direct employer application page was not independently confirmed for these roles. Check availability and eligibility with the employer before sending an application.
+
+| Employer and role | What the LinkedIn listing says |
+| --- | --- |
+| Uniphore — Full Stack AI Engineer Intern | Bengaluru, six months. Targets fresh engineering graduates in CSE, IT, or related disciplines. [LinkedIn listing](https://in.linkedin.com/jobs/view/full-stack-ai-engineer-internship-at-uniphore-4499856810) |
+| LH2 AI Labs — Software Development Engineer Intern | Bengaluru, on-site, three months. The advertised stipend is ₹25,000 per month. [LinkedIn listing](https://in.linkedin.com/jobs/view/software-development-engineer-intern-at-lh2-ai-labs-4496120469) |
+| Saina Cloud Software Solutions — AI & Python Developer Intern | Bengaluru, three-month paid internship for freshers and final-year students. The listing specifies a Monday–Saturday office schedule. [LinkedIn listing](https://in.linkedin.com/jobs/view/ai-python-developer-intern-at-saina-cloud-software-solutions-4498520004) |
+| Chordy.ai — Software Engineering Intern | Bengaluru. The LinkedIn listing directs candidates to message the poster. Confirm the employer’s application route first. [LinkedIn listing](https://in.linkedin.com/jobs/view/software-engineering-intern-at-chordy-ai-4497318192) |
+
+## Employer watchlist
+
+Use these official pages to check for future intakes or roles. This list includes programmes and careers pages where a specific open beginner vacancy could not be confirmed.
+
+| Employer | What to check |
+| --- | --- |
+| TCS | The checked All India NQT intake was marked closed. TCS also describes a research internship route for eligible students. [NQT status](https://www.tcs.com/careers/india/tcs-all-india-nqt-hiring) · [Internships](https://www.tcs.com/careers/india/internship) |
+| IBM | Browse internships and entry-level roles, then confirm the location and requirements in the specific posting. [IBM early careers](https://www.ibm.com/careers/career-opportunities?source=WEB_Entry_INDIA) |
+| Infosys | Check India openings under Graduates or Students/Internships. InStep is an internship programme, with eligibility to check separately. [Infosys openings](https://www.infosys.com/careers/apply/) · [Student internships](https://www.infosys.com/careers/apply/students.html) |
+| Capgemini | Check openings for students and graduates. The Noida Associate Software Engineer vacancy reviewed was tagged **Experienced Professionals**. [Capgemini job search](https://careers.capgemini.com/) |
+| S&P Global | Search for apprenticeship roles in India. The Ahmedabad and Mumbai roles surfaced in search, but their employer portal links returned 404 on recheck. [S&P Global careers](https://www.spglobal.com/en/explore-s-p-global/careers) |
+| IQ-EQ | Check the India vacancies and the experience requirement on each role. A reviewed fund-accounting vacancy asked for two or more years of experience. [IQ-EQ India careers](https://iqeq.com/careers/locations/india/) |
+| Qualcomm | Use the India programme page to check internship cycles and eligible degrees. Confirm a live posting in the employer’s job search before applying. [Qualcomm India internships](https://www.qualcomm.com/company/careers/internships-and-early-in-career-opportunities/india) |
+| NVIDIA | Check University Recruiting and search for India locations. A specific open India new-grad vacancy was not verified in this review. [NVIDIA university recruiting](https://www.nvidia.com/en-us/about-nvidia/careers/university-recruiting/) |
+
 ## Archived student internships
 
 ### Amazon: Data Engineer Intern – 2027

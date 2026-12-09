@@ -19,6 +19,26 @@ A free, open guide for Indian students and families—from choosing an engineeri
 
 </div>
 
+<section class="guide-ask" id="ask-the-engineering-guide" aria-labelledby="guide-ask-title">
+  <h2 id="guide-ask-title">Ask the Engineering Guide</h2>
+  <p>Ask a question to find a short answer or relevant pages in the guide.</p>
+  <form class="guide-ask-form" hidden>
+    <label for="guide-ask-question">What would you like to know?</label>
+    <div class="guide-ask-input">
+      <input id="guide-ask-question" type="search" maxlength="240" required placeholder="Do I need physics to start quantum computing?">
+      <button type="submit" class="md-button md-button--primary">Ask</button>
+    </div>
+    <div class="guide-ask-prompts">
+      <button type="button" data-prompt>How do I compare CSE and Electronics?</button>
+      <button type="button" data-prompt>Which AI coding tools can I try for free?</button>
+      <button type="button" data-prompt>Give me a beginner Python lab</button>
+      <button type="button" data-prompt>Do I need physics to start quantum computing?</button>
+    </div>
+  </form>
+  <div class="guide-ask-result" aria-live="polite" aria-atomic="true"></div>
+  <noscript>Use the site search or browse the starting points below.</noscript>
+</section>
+
 ## Not sure where to start?
 
 Still choosing? Start with [your interests and a seven-day exploration](choose-your-branch/interests.md). Already enrolled? Open the [Year 1 roadmap](engineering-roadmap/year-1/README.md), or choose your current year from College Roadmap. Parents can begin with [questions to ask before choosing a college](choose-your-branch/for-parents.md).

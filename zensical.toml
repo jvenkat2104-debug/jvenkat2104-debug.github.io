@@ -9,6 +9,7 @@ repo_url = "https://github.com/jvenkat2104-debug/jvenkat2104-debug.github.io"
 repo_name = "Contribute on GitHub"
 copyright = "Community draft · Content: CC BY 4.0 · Code: Apache 2.0"
 extra_css = ["assets/guide-v2.css"]
+extra_javascript = ["assets/ask-guide.js"]
 nav = [
 { "Home" = "index.md" },
 { "Choose Engineering" = [

@@ -2,6 +2,8 @@ name: Build and publish guide
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '42 3 * * 1' # Monday 09:12 IST
   workflow_dispatch:
     inputs:
       deploy:
@@ -30,6 +32,7 @@ jobs:
       - run: python examples/canteen-starter/check_reporting_scenarios.py
       - run: python scripts/package_canteen.py
       - run: python scripts/prepare_site.py
+      - run: python scripts/review_opportunities.py --public-page tmp/web-docs/engineering-roadmap/03-the-ai-impact/job-market-snapshot.md
       - run: zensical build --clean
       - run: python scripts/add_legacy_redirects.py
       - run: python scripts/check_site.py
@@ -41,7 +44,7 @@ jobs:
         with:
           path: dist/site
   deploy:
-    if: github.event_name == 'push' || inputs.deploy
+    if: github.event_name == 'push' || github.event_name == 'schedule' || inputs.deploy
     needs: build
     permissions:
       pages: write

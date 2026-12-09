@@ -13,6 +13,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = ROOT / "content/engineering-roadmap/03-the-ai-impact/job-market-snapshot.md"
 INDIA_TIME = timezone(timedelta(hours=5, minutes=30))
+PUBLIC_PLACEHOLDER = "<!-- verified-opportunities -->"
 BOARDS = {
     "HackerRank": "hackerrank",
     "Databricks": "databricks",
@@ -189,11 +190,65 @@ def build_report(now, snapshot, jooble_key=""):
     return "\n".join(lines) + "\n"
 
 
+def public_listings(now):
+    lines = [
+        f"**Official feeds checked: {now.date().isoformat()} (India time).**",
+        "",
+        "These listings come from the employer feeds checked by the guide. Confirm eligibility, deadlines, and application availability on the employer’s page.",
+        "",
+    ]
+    entries = []
+    unavailable = []
+    for employer, board in BOARDS.items():
+        try:
+            candidates = discover(employer, board, now.date() - timedelta(days=6))
+        except (OSError, ValueError, KeyError, TypeError):
+            unavailable.append(employer)
+            continue
+        for _, title, location, url, _, recent in candidates:
+            # Publish only explicit graduate roles and internships with an unambiguous job URL.
+            if not re.search(r"\b(?:new grad(?:uate)?|graduate trainee|intern(?:ship)?)\b", title, re.I):
+                continue
+            if re.search(r"\b(?:senior|research(?:er)?|lead|staff|principal|manager)\b", title, re.I):
+                continue
+            target = urlsplit(url)
+            job_id = posting_id(url)
+            is_board_link = target.hostname in {"job-boards.greenhouse.io", "boards.greenhouse.io"} and target.path.startswith(f"/{board}/jobs/")
+            is_stripe_link = board == "stripe" and target.hostname == "stripe.com" and target.path == "/jobs/search"
+            if not job_id or not (is_board_link or is_stripe_link):
+                continue
+            if not job_id.isdecimal() or not check_posting(url)[0]:
+                continue
+            # The job comes from this employer's current public board and its direct URL passed.
+            direct_link = (
+                f"https://stripe.com/jobs/search?gh_jid={job_id}" if is_stripe_link
+                else f"https://{target.hostname}/{board}/jobs/{job_id}"
+            )
+            entries.append((not recent, employer, title, location, direct_link))
+    if unavailable:
+        lines.extend(["Feeds unavailable on this run: " + ", ".join(unavailable) + ".", ""])
+    if not entries:
+        lines.append("No matching listings passed the link check in this run.")
+        return "\n".join(lines)
+
+    lines.extend(["| Employer | Role | Location | Official posting |", "| --- | --- | --- | --- |"])
+    for _, employer, title, location, link in sorted(set(entries)):
+        lines.append(f"| {cell(employer)} | {cell(title)} | {cell(location)} | [View role]({link}) |")
+    return "\n".join(lines)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "output/weekly-opportunities.md")
+    parser.add_argument("--public-page", type=Path, help="Insert current listings into the staged site page.")
     args = parser.parse_args()
     now = datetime.now(INDIA_TIME)
+    if args.public_page:
+        page = args.public_page.read_text(encoding="utf-8")
+        if page.count(PUBLIC_PLACEHOLDER) != 1:
+            parser.error("expected exactly one verified-opportunities placeholder")
+        args.public_page.write_text(page.replace(PUBLIC_PLACEHOLDER, public_listings(now)), encoding="utf-8")
+        return
     report = build_report(now, SNAPSHOT.read_text(encoding="utf-8"), os.environ.get("JOOBLE_INDIA_API_KEY", "").strip())
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(report, encoding="utf-8")

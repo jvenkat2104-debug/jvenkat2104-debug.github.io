@@ -2,11 +2,15 @@
 
 **Level: Intermediate** · Start with the Year 1 roadmap if these ideas are unfamiliar.
 
-**Last link recheck: 9 December 2026**
+**Archive links last reviewed: 9 December 2026**
 
-No active listings are verified in this edition. The entries below are historical examples. The original official links returned an error or redirected away from the specific role, so the application links have been removed.
+The entries under the archive headings are historical examples. Their original links returned an error or redirected away from the role, so the application links have been removed.
 
 [Suggest an opportunity](https://github.com/jvenkat2104-debug/jvenkat2104-debug.github.io/issues/new?template=opportunity.md) with a direct official posting that identifies the India location and eligibility. Apply directly through the employer.
+
+## Current listings from official feeds
+
+<!-- verified-opportunities -->
 
 ## Archived student internships
 

@@ -58,6 +58,11 @@ Ask “What should I check when a scheduled file is missing?”, “What should 
 
 Use this synthetic alert: “The daily sales file for job `sales-import` was due at 09:00 and is still missing.” A simulated scheduler reports that `sales-import` is waiting for input and has made zero attempts. Use those facts to test each part of the assistant. The runbook supplies the procedure, and the scheduler supplies the current status.
 
+1. Retrieve **Scheduled file missing → First checks**. Cite that section when advising the operator to check the delivery window and landing folder.
+2. Look up `sales-import` in the simulated scheduler. Record `waiting_for_input` and zero attempts as a separate observation.
+3. Draft the update: “The sales file is late. The scheduler is waiting for input and has made zero attempts. Check the sender’s delivery window and landing folder.” Save the evidence with the draft.
+4. If the file later arrives, ask an operator to approve any proposed simulated rerun. A rejection leaves the job untouched. A retry of an already approved and completed request should record that it was already handled.
+
 | Agent component | What to build or check |
 | --- | --- |
 | Perception | Extract the file, job name, and expected arrival time. If the job name is missing, ask for it before querying the scheduler. |
@@ -75,10 +80,73 @@ Run the scenario three ways. With the original alert, expect a cited answer and 
 | What to try | How to use it in this exercise |
 | --- | --- |
 | [FAISS](https://github.com/facebookresearch/faiss) | Index embeddings for the same passages. Compare the top result with the keyword baseline on the same questions. |
+| Vector database | Try a service such as [Qdrant](https://qdrant.tech/documentation/) when you want a persistent index with metadata filters. For example, limit matches to current runbooks owned by the data team. FAISS is a similarity-search library you embed in your program. |
 | [Ragas](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/) | Check retrieval and answer faithfulness separately. A plausible answer can still cite the wrong runbook. |
 | [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) | Branch when the job name is missing and pause the workflow for approval before the simulated action. |
 
 The architecture checklist is adapted from [Daniel Lambert’s post](https://lnkd.in/p/gnJ7rv6B). The optional tool choices draw on [Priyanka SG’s AI engineering repository list](https://lnkd.in/p/gRAac_3S).
+
+To check the workflow before replacing a tool or prompt, use the [runbook evaluation scorecard](mlops-and-operating-ai.md#runbook-assistant-evaluation-scorecard).
+
+## Read-only MCP lab — Check a simulated scheduler
+
+The Model Context Protocol (MCP) lets an application discover and call tools exposed by a server. Here your Python client starts a local server over standard input and output, lists its tools, and calls `get_job_status`. The server reads fictional scheduler data. The lab needs no model, API key, or running scheduler. [MCP architecture](https://modelcontextprotocol.io/docs/learn/architecture)
+
+In a clean Python 3.11+ environment, install the SDK with `python -m pip install "mcp==1.26.0"`. Save this example as `scheduler_lab.py` and run `python scheduler_lab.py`.
+
+```python
+import asyncio
+import json
+from pathlib import Path
+import sys
+
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
+from mcp.server.fastmcp import FastMCP
+
+server = FastMCP("Simulated scheduler")
+
+
+@server.tool()
+def get_job_status(job_id: str) -> str:
+    """Look up a fictional job without changing its state."""
+    if job_id == "sales-import":
+        result = {"job_id": job_id, "status": "waiting_for_input", "attempts": 0}
+    else:
+        result = {"job_id": job_id, "status": "unknown_job"}
+    return json.dumps(result)
+
+
+async def main() -> None:
+    process = StdioServerParameters(
+        command=sys.executable,
+        args=[str(Path(__file__).resolve()), "--server"],
+    )
+    async with stdio_client(process) as (reader, writer):
+        async with ClientSession(reader, writer) as client:
+            await client.initialize()
+            tools = await client.list_tools()
+            print("Discovered:", ", ".join(tool.name for tool in tools.tools))
+
+            for job_id in ("sales-import", "missing-job"):
+                result = await client.call_tool("get_job_status", {"job_id": job_id})
+                if result.isError:
+                    raise RuntimeError(f"Status lookup failed for {job_id}")
+                print(result.content[0].text)
+
+
+if __name__ == "__main__":
+    if "--server" in sys.argv:
+        server.run(transport="stdio")
+    else:
+        asyncio.run(main())
+```
+
+Expect one discovered tool, `waiting_for_input` with zero attempts for `sales-import`, and `unknown_job` for `missing-job`. For an unknown job, the assistant should ask the operator to verify the ID. The result gives no evidence about whether that job ran. Add the two outcomes to your scorecard.
+
+### Optional exercise — Trace downstream reports
+
+Use a synthetic dependency table with two rows: `daily-sales.csv → sales-import` and `sales-import → morning-sales-report`. Answer “Which report may be affected?” by following the two relationships. Compare that with “What first checks does the runbook recommend?”, which calls for passage retrieval. If you try GraphRAG, compare its answers and evidence with this small baseline on the same questions.
 
 ## Production exercise — Use the metric rule in force at the time
 

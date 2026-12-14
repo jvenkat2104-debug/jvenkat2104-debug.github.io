@@ -21,6 +21,8 @@ These are teaching distinctions. A smaller team may combine several roles; a lar
 
 ## Match preparation to the work
 
+For an optional Forward Deployed Engineer exercise, pick a published scenario from [Priyanka Vergadia’s FDE Cookbook](https://github.com/priyankavergadia/fde-cookbook). Run the example and explain whose problem it solves, what evidence would show it works, and one trade-off you would discuss with the customer.
+
 - If you enjoy queries and explaining evidence, begin with analysis and data quality.
 - If you enjoy joining systems and investigating failures, explore data integration.
 - If you enjoy mathematics and experimentation, explore model development.

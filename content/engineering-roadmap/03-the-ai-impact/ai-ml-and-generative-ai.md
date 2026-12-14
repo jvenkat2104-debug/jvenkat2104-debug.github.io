@@ -39,6 +39,8 @@ Classify these requests as rules, reporting, prediction or generation: “What s
 
 ## Sources and further study
 
+For optional video study, [Brij Pandey’s LLM series overview](https://lnkd.in/p/gzJriKiY) lists sessions on transformers, model training, adaptation, agents, and evaluation. Start with the topic that matches the chapter you are studying.
+
 [Google Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course) is a starting source for prediction, data preparation and model evaluation; check its prerequisites. This chapter’s canteen scenarios are editorial examples.
 
 [Back to AI, Data and Career Pathways](index.md)

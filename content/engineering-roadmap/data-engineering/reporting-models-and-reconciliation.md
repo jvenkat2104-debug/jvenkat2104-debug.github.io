@@ -89,4 +89,10 @@ Read [Reporting scenarios: questions, answers and checks](reporting-worked-scena
 
 Expected evidence: model/key definitions, saved SQL and the six-order/33000-paise reconciliation. Implementation: `reporting.py`. [Python SQLite reference](https://docs.python.org/3/library/sqlite3.html) checked 13 November 2026.
 
+## Optional exercise — Check OCR before reconciling
+
+Create three fictional invoice images with known totals: one clear, one with a faint decimal point, and one with a skewed table. Extract the invoice ID, total, and currency. Compare every extracted field against the known value, recording missing fields and misplaced decimal points separately.
+
+Send an extraction to manual review if a required field is missing or the line items and tax do not match the total. Keep the image, extracted value, corrected value, and review decision together. Use the same images and expected results if you compare tools. [Unlimited-OCR research paper](https://arxiv.org/abs/2606.23050)
+
 Next: [Incremental extraction and checkpoints](incremental-extraction.md).

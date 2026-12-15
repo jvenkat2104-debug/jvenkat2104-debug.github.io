@@ -21,8 +21,8 @@ A free, open guide for Indian students and families—from choosing an engineeri
 </div>
 
 <section class="guide-ask" id="ask-the-engineering-guide" aria-labelledby="guide-ask-title">
-  <h2 id="guide-ask-title">Ask the Engineering Guide</h2>
-  <p>Ask a question to find a short answer or relevant pages in the guide.</p>
+  <h2 id="guide-ask-title">Ask Ahaana AI</h2>
+  <p>Find answers and hands-on labs in the Engineering Guide.</p>
   <form class="guide-ask-form" hidden>
     <label for="guide-ask-question">What would you like to know?</label>
     <div class="guide-ask-input">

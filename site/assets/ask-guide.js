@@ -133,6 +133,7 @@
     result.replaceChildren();
     const answer = answers.find(({ matches }) => matches(query.toLowerCase()));
     if (answer) {
+      paragraph("From the Engineering Guide");
       paragraph(answer.text);
       result.append(link(...answer.link));
       return;

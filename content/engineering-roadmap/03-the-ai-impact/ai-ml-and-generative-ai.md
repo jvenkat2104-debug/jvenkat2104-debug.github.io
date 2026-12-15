@@ -4,7 +4,27 @@
 
 Audience: engineering students exploring software and data pathways
 Status: Draft | Independent review pending
-Last updated / sources checked: 12 November 2026
+Last updated: 15 December 2026
+
+## Nine AI terms in plain English
+
+| Term | Meaning |
+| --- | --- |
+| Artificial intelligence (AI) | The broad field of building systems that perform tasks such as planning, recognition, and recommendation. |
+| Machine learning (ML) | An approach within AI that learns patterns from data. |
+| Neural network | A machine learning model built from layers of connected computations. |
+| Deep learning | Machine learning that uses neural networks with many layers. |
+| Transformer | A neural network architecture that uses attention to weigh relationships among parts of its input. |
+| Generative AI | AI that creates content such as text, images, audio, or code. |
+| Large language model (LLM) | A large model trained to process and generate language. |
+| GPT | Short for *Generative Pre-trained Transformer*, the name OpenAI uses for a family of models. |
+| ChatGPT | An application people use to interact with AI models. It can also connect those models to tools. |
+
+Machine learning sits within AI, and deep learning sits within machine learning. A transformer is an architecture used by many LLMs. GPT names a model family, and ChatGPT names a product.
+
+Imagine two features in a saree discovery app like SUMAHAA. A model can rank visually similar sarees using patterns learned from images. A generative model can draft an explanation of a weaving tradition using source material. Both features can live in one app, with different checks for each. Review the ranking for visual relevance and check the explanation against its sources.
+
+Glossary inspiration: [Ifiok Nkem’s LinkedIn post](https://lnkd.in/p/dv6hd4_n).
 
 ## Start with the problem
 

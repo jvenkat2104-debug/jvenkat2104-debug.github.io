@@ -20,7 +20,7 @@ The build workflow can be dispatched without deployment for artifact inspection.
 
 ## Deployment and local compatibility
 
-Pushes to `main` build and deploy automatically. A manual run can set `deploy=false` for artifact inspection. Public website: https://jvenkat2104-debug.github.io/ . The first verified build used Linux/Python 3.12 and Zensical 0.1.1. Native Windows builds encountered a Zensical URL-parsing panic; the Linux workflow is the verified build route. Download the `site-preview` artifact to preview generated files locally with a static HTTP server.
+Pushes to `main` build and deploy automatically. A manual run can set `deploy=false` for artifact inspection. Public website: https://jvenkat2104-debug.github.io/ . Follow the [Windows setup](../README.md#run-the-guide-on-windows) to build and preview locally, or download the `site-preview` workflow artifact. The preview serves the built guide, including legacy redirect pages.
 
 ## Account-site migration
 

@@ -23,7 +23,7 @@ These are illustrative patterns; inspect the actual curriculum and ordinary stud
 
 The [Council of Architecture's NATA 2026 brochure](https://www.nata.in/assets/pdf/Final-NATA-BROCHURE-2026.pdf) describes the five-year B.Arch route. Check the [Council of Architecture](https://www.coa.gov.in/) for institution/programme recognition and current professional registration requirements. A Civil Engineering degree should not be assumed to provide the same professional qualification as B.Arch.
 
-Architecture admission depends on the institution and route. Consult [NATA](https://www.nata.in/), [NTA JEE Main](https://jeemain.nta.nic.in/) and the relevant counselling authority rather than assuming one test covers every college. The [JEE Advanced 2026 brochure, section 24](https://jeeadv.ac.in/documents/IBEnglish_2026.pdf) separately describes the Architecture Aptitude Test for its IIT B.Arch route. Qualifying an exam is not a seat guarantee; verify current-year eligibility and all counselling steps. Do not reuse 2026 dates for a later intake.
+Architecture admission depends on the institution and route. Consult [NATA](https://www.nata.in/), [NTA JEE Main](https://jeemain.nta.nic.in/) and the relevant counselling authority. For the IIT B.Arch route, check the Architecture Aptitude Test (AAT) section on the [official JEE Advanced website](https://jeeadv.ac.in/). Verify current-year eligibility, the exam schedule and counselling steps before applying.
 
 ## One officially sourced example
 

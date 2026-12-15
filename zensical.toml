@@ -7,6 +7,8 @@ docs_dir = "tmp/web-docs"
 site_dir = "dist/site"
 repo_url = "https://github.com/jvenkat2104-debug/jvenkat2104-debug.github.io"
 repo_name = "Contribute on GitHub"
+# The site source is staged. Disable generated edit URLs, which also fail on Windows paths.
+edit_uri = ""
 copyright = "Community draft · Content: CC BY 4.0 · Code: Apache 2.0"
 extra_css = ["assets/guide-v2.css"]
 extra_javascript = ["assets/ask-guide.js"]

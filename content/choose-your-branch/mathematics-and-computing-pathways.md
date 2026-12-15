@@ -18,7 +18,7 @@ These are comparison lenses, not rankings. Read compulsory modules before relyin
 
 ## Dated official examples
 
-- **IISc:** its [undergraduate overview](https://ug.iisc.ac.in/) lists B.Tech Mathematics and Computing and also a separate four-year BS (Research) route with Mathematics among the science majors. The [Mathematics and Computing programme site](https://btech-ug.iisc.ac.in/MathandComputing/) links the course structure and student handbooks. These are different routes at the same institution, not interchangeable labels.
+- **IISc:** its [undergraduate overview](https://ug.iisc.ac.in/) lists B.Tech Mathematics and Computing and a separate four-year BS (Research) route with Mathematics among the science majors. The [B.Tech admissions FAQ](https://btech-ug.iisc.ac.in/admissions/faqs) lists the available B.Tech programmes and explains how to apply.
 - **IISER Bhopal:** its [Academic Affairs page](https://www.iiserb.ac.in/doaa/programmes) lists Mathematics in its five-year natural-science BS–MS offering. Check the current curriculum and major-allocation rules rather than assuming a guaranteed specialisation from the general description.
 
 Checked **13 November 2026**. These examples identify degree structures only. No current admission window, specific fee, seat count or future eligibility is asserted. Admission to one route does not imply admission to another.

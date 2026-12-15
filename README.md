@@ -64,6 +64,23 @@ translations/             Translation planning
 
 [Download the supplied draft PDFs](downloads/README.md). These preserve the original editions; they have not yet been regenerated from the edited chapters. [Source map](SOURCE_MAP.md) explains where the blueprint material now lives and which work remains.
 
+## Run the guide on Windows
+
+From the repository root in PowerShell, create the local environment once with Python 3.12 or later.
+
+```powershell
+python -m venv .venv-guide
+.\.venv-guide\Scripts\python.exe -m pip install -r requirements-site.txt -r requirements-printables.txt
+```
+
+Build, check and serve the guide.
+
+```powershell
+.\.venv-guide\Scripts\python.exe scripts/preview_site.py
+```
+
+Open [the local guide](http://127.0.0.1:8000/) in your browser. Stop the server with Ctrl+C. After editing the source Markdown in `content/`, rerun the preview command. Use `--build-only` to validate without starting a server, or `--port 8001` if port 8000 is in use.
+
 ## Status and contribution
 
 The chapters are readable **drafts**, not independently reviewed guidance. Mechanical/Civil roadmap additions need specialist review. Advanced telemetry code remains in the source archive/PDF and is not claimed as tested. Named industry venues require current access checks.

@@ -1,0 +1,51 @@
+#studio, #studio * { box-sizing:border-box }
+#studio { --accent:#09695f; --edge:rgba(125,145,155,.4); font-size:16px; }
+#studio header { background:linear-gradient(115deg,#102942,#10685f); color:white; padding:26px; border-radius:18px; margin-bottom:18px }
+#studio header small { letter-spacing:.14em; color:#adf5df; font-weight:700 }
+#studio h1 { color:white; margin:8px 0; font-size:2.3em; font-weight:700 }
+#studio header p { margin:0 }
+#studio .columns { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,6fr); gap:24px; align-items:start }
+#studio .actions { display:flex; flex-wrap:wrap; gap:6px; align-items:end }
+#studio button { cursor:pointer; padding:9px 12px; border:1px solid var(--edge); border-radius:8px; font:600 14px/1.4 system-ui; color:inherit }
+#studio button:hover, #studio button.primary { background:var(--accent); color:white }
+#studio button:disabled { opacity:.55; cursor:default }
+#studio label { display:block; font-size:14px; font-weight:600; margin-top:10px }
+#studio :is(input:not([hidden]),select,textarea) { display:block; width:100%; padding:10px; border:1px solid var(--edge); background:var(--md-default-bg-color,white); color:inherit; border-radius:7px; font:400 16px/1.4 system-ui; margin-top:4px }
+#studio :focus-visible { outline:2px solid #309e96; outline-offset:2px }
+#studio details { margin:12px 0; padding:0 14px; border:1px solid var(--edge); border-radius:10px; font-size:15px; overflow-wrap:anywhere; box-shadow:none }
+#studio details[open] { padding-bottom:14px }
+#studio summary { margin:0; padding:14px 0; background:none; cursor:pointer; font-weight:bold; list-style:disclosure-closed }
+#studio details[open] summary { list-style:disclosure-open }
+#studio summary::before,#studio summary::after { display:none }
+#studio details button { margin:8px 4px 0 0 }
+#studio .entry { border-top:1px solid var(--edge); padding:8px 0 }
+#studio .note,#studio #review { font-size:14px }
+#studio #message { font-weight:bold }
+#studio .proof { background:#e4ecee; color:#173344; padding:16px; border-radius:14px; position:sticky; top:110px; max-height:calc(100vh - 130px); overflow:auto }
+#studio .proof select { background:white }
+#studio .proof .actions { justify-content:space-between }
+#studio .proof label { margin:0 }
+#studio #paper,#resumePrint { background:white; color:#192e40; font:11pt/1.45 Arial,sans-serif; overflow-wrap:anywhere; text-align:left }
+#studio #paper { padding:6%; min-height:440px; box-shadow:0 3px 14px #10294218 }
+#paper:empty::before { content:"Your resume will appear here as you type."; color:#526070 }
+:is(#paper,#resumePrint).Classic { font:12pt/1.35 Georgia,serif; color:#202020 }
+:is(#paper,#resumePrint) .name { font-size:2em; font-weight:bold }
+:is(#paper,#resumePrint) .role { font-size:1.2em; margin-bottom:5px }
+:is(#paper,#resumePrint) .summary { margin-top:12px; white-space:pre-line }
+:is(#paper,#resumePrint).Classic :is(.name,.role,.contact,.links) { text-align:center }
+:is(#paper,#resumePrint) .sectionTitle { font-weight:bold; letter-spacing:.08em; border-bottom:1px solid; margin:15px 0 5px; text-transform:uppercase; break-after:avoid }
+:is(#paper,#resumePrint).Modern :is(.name,.sectionTitle) { color:#09695f }
+:is(#paper,#resumePrint) .heading { font-weight:bold; margin-top:8px; break-after:avoid }
+:is(#paper,#resumePrint) ul { margin:4px 0; padding-left:1.3em; list-style:disc }
+:is(#paper,#resumePrint) ul li { margin:0 0 3px; break-inside:avoid }
+#resumePrint { display:none }
+@media(max-width:850px) {
+  #studio .columns { grid-template-columns:100% }
+  #studio .proof { position:static; max-height:none; padding:10px }
+}
+@media print {
+  @page { margin:16mm }
+  body > :not(#resumePrint) { display:none!important }
+  body,html { display:block!important; height:auto!important; overflow:visible!important; margin:0!important; padding:0!important; background:white!important }
+  #resumePrint { display:block!important }
+}

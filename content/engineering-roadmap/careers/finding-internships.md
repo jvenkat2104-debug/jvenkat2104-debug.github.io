@@ -23,6 +23,8 @@ An official listing alone does not guarantee payment, suitability or employment.
 
 ## Apply and learn
 
+[Build and review your resume in Resume Studio](../../resume-studio/index.md) before applying.
+
 Use a concise resume and one relevant project. Explain your own contribution and dates available. Keep a private tracker with the source, checked date, deadline, response and next action. Never post identity documents or private correspondence here.
 
 During the internship, agree on a deliverable, seek feedback and document what you learned. Publish only material you have permission to share.

@@ -14,6 +14,7 @@ extra_css = ["assets/guide-v2.css"]
 extra_javascript = ["assets/ask-guide.js"]
 nav = [
 { "Home" = "index.md" },
+{ "Resume Studio" = "resume-studio/index.md" },
 { "Choose Engineering" = [
 { "Overview" = "choose-your-branch/index.md" },
 { "Admissions and counselling" = "choose-your-branch/admissions-and-counselling.md" },

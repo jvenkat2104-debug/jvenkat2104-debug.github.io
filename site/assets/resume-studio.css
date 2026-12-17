@@ -43,9 +43,18 @@
   #studio .columns { grid-template-columns:100% }
   #studio .proof { position:static; max-height:none; padding:10px }
 }
+#studio dialog { width:min(94vw,600px); max-height:90vh; padding:22px; border:0; border-radius:14px; background:var(--md-default-bg-color,white); color:inherit; margin:auto; overflow:auto }
+#studio dialog::backdrop { background:#10294299 }
+#studio dialog h2 { margin:0 0 16px; font-size:20px }
+#studio dialog p { font-size:14px }
+#studio #applyAI { margin-top:12px }
 @media print {
-  @page { margin:16mm }
+  @page { margin:0 }
+  #studio dialog { display:none!important }
+  html::before,html::after,body::before,body::after { content:none!important }
   body > :not(#resumePrint) { display:none!important }
   body,html { display:block!important; height:auto!important; overflow:visible!important; margin:0!important; padding:0!important; background:white!important }
-  #resumePrint { display:block!important }
+  #resumePrint { display:table!important; width:86%; margin:0 auto; table-layout:fixed; border-collapse:collapse }
+  #resumePrint td { padding:0; border:none }
+  #resumePrint thead td,#resumePrint tfoot td { height:15mm }
 }

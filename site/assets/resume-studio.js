@@ -216,10 +216,21 @@
     catch { note('Choose a valid Resume Studio JSON export.'); }
   };
   let target;
-  const fallback = 'For external AI, remove sensitive details, copy the prompt, paste it into ChatGPT and paste the answer below. Nothing is sent automatically.';
-  function rewrite(obj,prop,title,section) {
-    target = {obj,prop,section};
-    $('rewriteTitle').textContent = 'AI rewrite · ' + title;
+  const fallback = 'Copy the prompt into ChatGPT and paste the reply below.';
+  const api = 'https://engineering-guide-resume-ai.jvenkat2104.workers.dev/';
+  function rewrite(obj,prop,title,section,route=prop==='summary'?'summarize':'rewrite') {
+    const review = route==='review' || route==='jd-match';
+    target = {obj,prop,section,route};
+    $('rewriteTitle').textContent = review ? title : 'AI rewrite · ' + title;
+    $('consent').checked=false;
+    $('cloudAI').disabled=true;
+    $('cloudAI').textContent = {review:'Review these notes','jd-match':'Compare with job',summarize:'Write summary',rewrite:'Rewrite with AI'}[route];
+    $('notesLabel').textContent=review?'Check the resume text to send. Edit or shorten it here.':'Describe your work, tools and verified results.';
+    $('jobLabel').hidden=route!=='jd-match';
+    $('jobNotes').value=route==='jd-match'?$('job').value:'';
+    $('answerLabel').hidden=$('applyAI').hidden=$('alternatives').hidden=review;
+    $('alternatives').open=false;
+    $('rough').maxLength=8000;
     $('rough').value = obj[prop] || '';
     $('rough').disabled = false;
     $('suggestion').value = '';
@@ -228,16 +239,63 @@
     $('manualPrompt').hidden = true;
     $('generate').hidden = true;
     $('aiStatus').textContent = '';
-    $('aiHint').textContent = 'On-device AI is unavailable in this browser. ' + fallback;
+    $('aiHint').textContent = fallback;
     $('rewrite').showModal();
     $('rough').focus();
     window.LanguageModel?.availability?.().then(state => {
       if (!['available','downloadable','downloading'].includes(state)) return;
       $('generate').hidden = false;
       $('generate').disabled = false;
-      $('aiHint').textContent = (state === 'available' ? 'Rewrite locally in this browser. ' : 'Local rewriting requires a large model download. Click Rewrite to continue. ') + fallback;
+      $('aiHint').textContent = (state === 'available' ? '' : 'Local AI needs a model download. ') + fallback;
     }).catch(() => {});
   }
+  function reviewNotes(route) {
+    const notes=[data.info.role,data.info.summary,...data.sections.flatMap(s=>s.entries.map(e=>
+      [e.heading,e.dates,e.body].some(Boolean)?[s.title,e.heading,e.dates,e.body].filter(Boolean).join(' · '):''
+    ))].filter(Boolean).join('\n');
+    rewrite({notes},'notes',route==='review'?'Resume review':'Job comparison',null,route);
+  }
+  $('aiReview').onclick=()=>reviewNotes('review');
+  $('aiMatch').onclick=()=>reviewNotes('jd-match');
+  $('consent').onchange=()=> $('cloudAI').disabled=!$('consent').checked;
+  $('cloudAI').onclick=async()=>{
+    if (!target || !$('consent').checked) return;
+    const current=target;
+    const fields={notes:$('rough').value.trim()};
+    if(current.route==='jd-match') fields.job=$('jobNotes').value.trim();
+    if(Object.values(fields).some(value=>!value || value.length>8000)){
+      $('aiStatus').textContent='Please enter 1–8,000 characters in each field.';
+      return;
+    }
+    current.controller=new AbortController();
+    const timeout=setTimeout(()=>current.controller.abort(),25000);
+    $('consent').checked=false;
+    $('cloudAI').disabled=$('consent').disabled=true;
+    for(const id of ['rough','jobNotes','suggestion','applyAI','generate']) $(id).disabled=true;
+    $('aiStatus').textContent='Working on your notes…';
+    try {
+      const response=await fetch(api+current.route,{method:'POST',credentials:'omit',redirect:'error',
+        headers:{'Content-Type':'application/json','X-Resume-Consent':'adult-openai-v1'},
+        body:JSON.stringify(fields),signal:current.controller.signal});
+      if(!response.ok) throw Object.assign(Error(),{status:response.status});
+      const {result}=await response.json();
+      if(target!==current) return;
+      const lines=result.bullets || result.summary;
+      if(lines) $('suggestion').value=lines.join('\n');
+      const headings={strengths:'Strengths',improvements:'Suggested edits',supported:'Supported by your notes',missing:'No evidence yet',questions:'Questions to consider'};
+      $('aiStatus').textContent=Object.entries(headings).filter(([k])=>result[k]?.length)
+        .map(([k,label])=>label+'\n• '+result[k].join('\n• ')).join('\n\n') || 'Check the suggestion before applying it.';
+    } catch(error) {
+      if(current===target) $('aiStatus').textContent=error.status===429?
+        'Daily AI limit reached. Try again tomorrow. You can still edit and print.':'AI is temporarily unavailable. Your resume is unchanged.';
+    } finally {
+      clearTimeout(timeout);
+      if(current===target) {
+        for(const id of ['rough','jobNotes','suggestion','consent','generate']) $(id).disabled=false;
+        $('suggestion').oninput();
+      }
+    }
+  };
   $('aiStart').onclick = () => {
     const section = data.sections.find(s => !s.custom && s.title === 'Projects');
     rewrite(section.entries[0],'body','Projects · first entry',section);
@@ -297,6 +355,9 @@
   $('suggestion').oninput = () => $('applyAI').disabled = !$('suggestion').value.trim();
   $('cancelAI').onclick = () => $('rewrite').close();
   $('rewrite').onclose = () => {
+    target?.controller?.abort();
+    for(const id of ['jobNotes','suggestion','consent']) $(id).disabled=false;
+    $('jobNotes').value='';
     target = null;
     for (const id of ['rough','suggestion','manualPrompt']) $(id).value = '';
   };

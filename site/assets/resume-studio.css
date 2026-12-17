@@ -48,6 +48,10 @@
 #studio dialog h2 { margin:0 0 16px; font-size:20px }
 #studio dialog p { font-size:14px }
 #studio #applyAI { margin-top:12px }
+#studio #rewrite [hidden] { display:none!important }
+#studio #consent { display:inline-block; width:auto; margin-right:6px }
+#studio #cloudAI { margin:12px 0 }
+#studio #aiStatus { white-space:pre-line; overflow-wrap:anywhere }
 @media print {
   @page { margin:0 }
   #studio dialog { display:none!important }

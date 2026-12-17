@@ -16,3 +16,5 @@ output/
 examples/canteen-starter/*.sqlite*
 
 examples/canteen-starter/*.log*
+.wrangler/
+.dev.vars*

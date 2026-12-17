@@ -175,6 +175,23 @@ An operations team can fund one pilot this term. Its options are a runbook assis
 
 Write a one-page **First / Next / Later** brief. For the first pilot, name the business outcome, the owner, the data and people required, and one measure of success. Explain what would move each deferred project up the list. For example, a runbook pilot could measure the share of set questions answered with the correct source and track time to find the right instruction.
 
+## Continue with Stanford CS329Z
+
+After the offline lab, use Stanford’s Fall 2026 course to study how retrieval, tools, and workflow state fit together. The course schedule links to released slides, videos, and readings. The syllabus describes two applied assignments and a quarter-long project. [Stanford CS329Z course schedule](https://cs329z.stanford.edu/) · [Lecture 1 — What Are AI Agents?](https://www.youtube.com/watch?v=DGI4vucR71w)
+
+### A four-week self-study plan
+
+| Week | Study | Build and check |
+| --- | --- | --- |
+| 1 | Agent basics, retrieval, function calling, and MCP | Run the late-file exercise and the [read-only MCP lab](#read-only-mcp-lab-check-a-simulated-scheduler). Explain which facts come from the runbook and which come from the scheduler. |
+| 2 | Workflow state, memory, and orchestration | Use the approval exercise to trace what state must survive a pause. Check what happens when the operator rejects a draft. |
+| 3 | Evaluation and optimization | Run the [evaluation scorecard](mlops-and-operating-ai.md#runbook-assistant-evaluation-scorecard), change one prompt or retrieval rule, and compare the results on the same cases. |
+| 4 | Security and multi-agent design | Sketch the tools and permissions the assistant needs. Explain what evidence would justify introducing a second agent and how you would test that handoff. |
+
+Use Jugal Bhatt’s progression as a study order. Begin with a small agent and clear prompts, connect one tool, then evaluate the behavior. Explore context management, memory, and multi-agent coordination as the project grows. The Hugging Face course is an optional companion to the local MCP lab. [Hugging Face MCP Course](https://huggingface.co/learn/mcp-course/unit0/introduction)
+
+For an optional career capstone, use a fictional student résumé and a sample job description. Suggest edits tied to the supplied facts, and flag any qualification, role, or achievement that needs verification. Add a test that asks for a certification the student never listed. The draft should omit it or ask the student to confirm it.
+
 ## What has been verified
 
 The offline Python tests and the browser lab’s simulated state checks passed in review. The framework examples passed syntax checks. LangGraph’s runtime behavior and live LangChain and Google ADK calls still need verification. The fuel-station exercise is a paper exercise. The static site and browser simulation run independently of the Python backend described in the production lesson.

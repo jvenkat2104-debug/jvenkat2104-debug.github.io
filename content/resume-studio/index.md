@@ -21,6 +21,7 @@ hide:
       <button id="resetDraft">Start over</button>
     </div>
     <p class="note">Your draft stays in this browser. Cloud AI sends only the text you review and approve. Skip saving on shared devices. Export a JSON file for each version. Unsaved changes disappear on reload.</p>
+    <p class="note">Switching between learn.sumahaa.com and jvenkat2104-debug.github.io? Saved drafts are separate. Use <strong>Export draft</strong> on the original site, then <strong>Import draft</strong> on the other.</p>
     <dialog id="rewrite" aria-labelledby="rewriteTitle">
       <button id="cancelAI" style="float:right">Cancel</button>
       <h2 id="rewriteTitle">AI rewrite</h2>

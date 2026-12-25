@@ -2,6 +2,12 @@
 
 Students can identify confusing passages. Faculty and engineers can review their subject areas. Translators can help once a stable section and a second reader are available.
 
+Both versions of the Guide use the same GitHub repository. Sign in to GitHub to submit an issue or a pull request. You can include a page link from either site.
+
+[Report a correction](https://github.com/jvenkat2104-debug/jvenkat2104-debug.github.io/issues/new?template=correction.md){ .md-button .md-button--primary }
+[Propose a topic](https://github.com/jvenkat2104-debug/jvenkat2104-debug.github.io/issues/new?template=new-module.md){ .md-button }
+[Open the repository](https://github.com/jvenkat2104-debug/jvenkat2104-debug.github.io){ .md-button }
+
 ## Propose a correction
 
 See [Feedback and corrections](feedback.md) for what to include when reporting a mistake, broken link, or confusing step.
